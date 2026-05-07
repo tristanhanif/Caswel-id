@@ -114,7 +114,7 @@ otpForm.addEventListener('submit', (e) => {
             localStorage.setItem('accessToken', token);
             
             // Redirect to Dashboard
-            window.location.href = 'dashboard.html';
+            window.location.href = 'smart-budget.html';
         } else {
             showError(otpError, 'OTP Verification Failed. Invalid code.');
         }
@@ -129,5 +129,5 @@ document.getElementById('back-btn').addEventListener('click', () => {
 });
 
 if (localStorage.getItem('accessToken')) {
-    window.location.href = 'dashboard.html';
+    window.location.href = 'smart-budget.html';
 }
