@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caswel - Register</title>
+    <meta name="description" content="Secure registration with OTP authentication">
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="logo-container">
+            <div class="logo-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lock-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h1>Caswel App</h1>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <!-- Register View -->
+        <div class="card" id="register-card">
+            <h2>Create Account</h2>
+            <p>Join us today to get started.</p>
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Email or Phone</label>
+                    <input type="text" id="reg-email" required placeholder="user@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                </div>
+                <div class="error-msg" id="register-error"></div>
+                <button type="submit" class="btn">
+                    <span>Register</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+                </button>
+                <div class="toggle-link">
+                    <p>Already have an account? <a href="index.html">Sign in</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- OTP View -->
+        <div class="card hidden" id="otp-card">
+            <h2>Security Check</h2>
+            <p>We've sent a 6-digit OTP to your registered contact. Please enter it below.</p>
+            <form id="otp-form">
+                <div class="input-group">
+                    <label for="otp">One-Time Password</label>
+                    <input type="text" id="otp" required placeholder="Enter 6-digit code" maxlength="6" pattern="\d{6}">
+                </div>
+                <div class="error-msg" id="otp-error"></div>
+                <button type="submit" class="btn">
+                    <span>Verify & Proceed</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="btn btn-secondary" id="back-btn">Back to Register</button>
+            </form>
+        </div>
+    </div>
+    <script src="../js/register.js"></script>
+</body>
+</html>
